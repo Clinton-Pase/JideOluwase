@@ -152,10 +152,33 @@ export default function Home() {
       </h2>
 
       <p className="mt-8 max-w-xl text-lg leading-relaxed">
-        A space to introduce myself, my creative journey,
-        my experience and the things that drive my work.
+       I’m <span className="font-bold">Babajide Oluwase</span>, an impatient optimist working towards smarter, greener, more liveable African cities. I believe city leaders should use data to set goals and track progress, and that residents should have a say in shaping those plans.
+
+I lead the team at Ecotutu, where we help businesses access solar-powered cold storage. I also work on urban and environmental projects that improve everyday life.
+
+
       </p>
+
+      {/* About buttons */}
+<div className="mt-8 flex flex-wrap items-center gap-4">
+
+  <a
+    href="#blogs"
+    className="inline-flex min-w-[180px] items-center justify-center bg-blue-800 px-8 py-4 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:bg-black active:scale-95 max-[400px]:w-full"
+  >
+    Read my blogs
+  </a>
+
+  <a
+    href="#contact"
+    className="inline-flex min-w-[180px] items-center justify-center border border-blue-800 px-8 py-4 text-sm font-medium text-blue-800 transition-all duration-300 hover:-translate-y-1 hover:bg-black hover:border-black hover:text-white active:scale-95 max-[400px]:w-full"
+  >
+    Contact me
+  </a>
+
+</div>
     </div>
+
 
   </div>
 </section>
