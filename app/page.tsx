@@ -2,14 +2,15 @@
 import Image from "next/image";
 import Header from "./components/Header";
 import Fellowship from "./components/Fellowship";
+import Engagements from "./components/Engagements";
 
 const navigation = [
 
   { name: "About", href: "#about" },
   { name: "Work", href: "#work" },
-{ name: "Engagements", href: "#engagements" },
+  { name: "Engagements", href: "#engagements" },
   { name: "Gallery", href: "#gallery" },
-    { name: "Home", href: "#home" },
+  { name: "Home", href: "#home" },
 ];
 
 export default function Home() {
@@ -32,25 +33,25 @@ export default function Home() {
 
           <div className="fade-up">
 
-          
-<h1 className="text-[clamp(3.5rem,6.6vw,8rem)] font-medium leading-[0.98] tracking-[-0.065em]">
-  Bold Ideas for
-  <br />
-  green cities & communities
-  <br />
-  in <span className="text-[#1f38f2]">Africa.</span>
-</h1>
+
+            <h1 className="text-[clamp(3.5rem,6.6vw,8rem)] font-medium leading-[0.98] tracking-[-0.065em]">
+              Bold Ideas for
+              <br />
+              green cities & communities
+              <br />
+              in <span className="text-[#1f38f2]">Africa.</span>
+            </h1>
 
             <p className="mt-8 max-w-[490px] text-base leading-relaxed text-foreground/75 lg:text-lg">
               Building smart and sustainable african cities
               planned with people and proven by data, city by city .
             </p>
 
-              <div className="mt-6 flex ml-[-6] items-center gap-3">
+            <div className="mt-6 flex ml-[-6] items-center gap-3">
 
               <span className="h-2 w-2 rounded-full bg-accent" />
 
-              <p className="text-[0.7rem] ml-[-12] text-blue-800 font-bold uppercase tracking-[0.15em]">
+              <p className="text-[0.7rem] ml-[-12] text-[#1f38f2] font-bold uppercase tracking-[0.15em]">
                 SUSTAINABILITY. URBAN MANAGEMENT. INNOVATION.
               </p>
 
@@ -115,93 +116,79 @@ export default function Home() {
 
         </section>
 
-         <Fellowship />
+        <Fellowship />
 
         {/* ABOUT SECTION */}
 
-      <section
-  id="about"
-  className= "text-[#000000]"
->
-  <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 py-16 md:grid-cols-2 lg:gap-20 lg:px-16 lg:py-28">
-
-
-    {/* About image */}
-    <div className="group relative mx-auto aspect-[4/5] w-full max-w-[500px] overflow-hidden">
-      <Image
-        src="/images/About.jpeg"
-        alt="About me portrait"
-        fill
-        sizes="(max-width: 768px) 100vw, 500px"
-        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105"
-      />
-
-      
-    </div>
-
-     {/* About content */}
-    <div className="fade-up-delay max-w-[500px] text-[#000000] text-ri">
-      <p className="text-[0.9rem] font-bold uppercase tracking-[0.8em] text-[#1f38f2]">
-        About me
-      </p>
-
-      <h2 className="mt-6 max-w-3xl text-[clamp(3rem,6vw,6rem)] font-medium leading-none tracking-[-0.05em]">
-        The <br />
-        Impatient <br />
-        <span className="text-[#1f38f2]">Optimist.</span>
-      </h2>
-
-      <p className="mt-8 max-w-xl text-lg leading-relaxed">
-       I’m <span className="font-bold">Babajide Oluwase</span>, an impatient optimist working towards smarter, greener, more liveable African cities. I believe city leaders should use data to set goals and track progress, and that residents should have a say in shaping those plans.
-
-I lead the team at Ecotutu, where we help businesses access solar-powered cold storage. I also work on urban and environmental projects that improve everyday life.
-
-
-      </p>
-
-      {/* About buttons */}
-<div className="mt-8 flex flex-wrap items-center gap-4">
-
-  <a
-    href="#blogs"
-    className="inline-flex min-w-[180px] items-center justify-center bg-blue-800 px-8 py-4 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:bg-black active:scale-95 max-[400px]:w-full"
-  >
-    Read my blogs
-  </a>
-
-  <a
-    href="#contact"
-    className="inline-flex min-w-[180px] items-center justify-center border border-blue-800 px-8 py-4 text-sm font-medium text-blue-800 transition-all duration-300 hover:-translate-y-1 hover:bg-black hover:border-black hover:text-white active:scale-95 max-[400px]:w-full"
-  >
-    Contact me
-  </a>
-
-</div>
-    </div>
-
-
-  </div>
-</section>
-
-        {/* WORK SECTION */}
-
         <section
-          id="work"
-          className="mx-auto max-w-[1440px] px-6 py-20 lg:px-16 lg:py-28"
+          id="about"
+          className="text-[#000000]"
         >
+          <div className="mx-auto grid max-w-[1440px] items-center gap-12 px-6 py-16 md:grid-cols-2 lg:gap-20 lg:px-16 lg:py-28">
 
-          <p className="text-xs uppercase tracking-[0.22em] text-muted">
-            02 / Portfolio
-          </p>
 
-          <h2 className="mt-6 text-[clamp(3rem,6vw,6rem)] font-medium leading-none tracking-[-0.05em]">
-            Selected work.
-          </h2>
+            {/* About image */}
+            <div className="group relative mx-auto aspect-[4/5] w-full max-w-[500px] overflow-hidden">
+              <Image
+                src="/images/About.jpeg"
+                alt="About me portrait"
+                fill
+                sizes="(max-width: 768px) 100vw, 500px"
+                className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105 group-active:scale-105"
+              />
 
-          {/* Projects will go here */}
 
+            </div>
+
+            {/* About content */}
+            <div className="fade-up-delay max-w-[500px] text-[#000000] text-ri">
+              <p className="text-[0.9rem] font-bold uppercase tracking-[0.8em] text-[#1f38f2]">
+                About me
+              </p>
+
+              <h2 className="mt-6 max-w-3xl text-[clamp(3rem,6vw,6rem)] font-medium leading-none tracking-[-0.05em]">
+                The <br />
+                Impatient <br />
+                <span className="text-[#1f38f2]">Optimist.</span>
+              </h2>
+
+              <p className="mt-8 max-w-xl text-lg leading-relaxed">
+                I’m <span className="font-bold">Babajide Oluwase</span>, an impatient optimist working towards smarter, greener, more liveable African cities. I believe city leaders should use data to set goals and track progress, and that residents should have a say in shaping those plans.
+
+                I lead the team at Ecotutu, where we help businesses access solar-powered cold storage. I also work on urban and environmental projects that improve everyday life.
+
+
+              </p>
+
+              {/* About buttons */}
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+
+                <a
+                  href="#blogs"
+                  className="inline-flex min-w-[180px] items-center justify-center bg-[#1f38f2] px-8 py-4 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:bg-black active:scale-95 max-[400px]:w-full"
+                >
+                  Read my blogs
+                </a>
+
+                <a
+                  href="#contact"
+                  className="inline-flex min-w-[180px] items-center justify-center border border-blue-800 px-8 py-4 text-sm font-medium text-blue-800 transition-all duration-300 hover:-translate-y-1 hover:bg-black hover:border-black hover:text-white active:scale-95 max-[400px]:w-full"
+                >
+                  Contact me
+                </a>
+
+              </div>
+            </div>
+
+
+          </div>
         </section>
 
+
+
+        {/* EVENTS & ENGAGEMENTS */}
+
+        <Engagements />
         {/* SERVICES SECTION */}
 
         <section

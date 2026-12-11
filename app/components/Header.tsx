@@ -75,7 +75,7 @@ export default function Header({
           {/* Desktop CTA */}
           <a
             href="#contact"
-            className="group hidden min-w-[180px] items-center justify-center gap-2 bg-[#000000] px-7 py-4 text-sm font-medium text-[#f7f7f7] transition-all duration-300 hover:-translate-y-1 hover:bg-[#1f8cf2] active:scale-95 active:bg-[#ccf21f] focus-visible:bg-[#ccf21f] lg:inline-flex"
+            className="group hidden min-w-[180px] items-center justify-center gap-2 bg-[#000000] px-7 py-4 text-sm font-medium text-[#f7f7f7] transition-all duration-300 hover:-translate-y-1 hover:bg-[#1f38f2] active:scale-95 active:bg-[#ccf21f] focus-visible:bg-[#ccf21f] lg:inline-flex"
           >
             Let&apos;s connect
           </a>
@@ -104,7 +104,7 @@ export default function Header({
       <aside
         id="mobile-navigation"
         inert={!menuOpen}
-        aria-hiddenyu={!menuOpen}
+      aria-hidden={!menuOpen}
         className={`fixed inset-0 z-[100] flex h-dvh flex-col overflow-y-auto bg-[#1f34f2] px-6 py-7 text-[#F4EDE1] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none sm:px-10 lg:hidden ${
           menuOpen ? "translate-x-0" : "translate-x-full"
         }`}
