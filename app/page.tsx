@@ -55,12 +55,12 @@ export default function Home() {
 
             <div className="hero-buttons mt-10 flex flex-wrap items-center gap-6 max-[400px]:flex-col">
 
-              <a
-                href="#work"
-                className="inline-flex min-w-[240px] items-center justify-center border border-foreground px-8 py-5 text-sm font-medium text-background transition-all duration-300 hover:text-white hover:bg-black active:scale-[0.98] active:bg-accent max-[400px]:w-full lg:text-base"
-              >
-                Explore my work
-              </a>
+          <a
+  href="#work"
+  className="inline-flex min-w-[240px] items-center justify-center border border-black bg-transparent px-8 py-5 text-sm font-medium text-black transition-colors duration-300 hover:bg-black hover:text-white active:scale-[0.98] max-[400px]:w-full lg:text-base"
+>
+  Explore my work
+</a>
 
               <a
                 href="#contact"
