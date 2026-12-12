@@ -6,56 +6,11 @@ import { useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import Link from "next/link";
+import { albums } from "../data/engagements";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-const albums = [
-  {
-    id: 1,
-    title: "Mandela Washington Fellowship",
-    category: "Fellowship",
-    date: "Add date",
-    location: "Add location",
-    image: "/images/event1.jpg",
-    slug: "mandela-washington-fellowship",
-  },
-  {
-    id: 2,
-    title: "Global Shapers Community",
-    category: "Community",
-    date: "Add date",
-    location: "Lagos, Nigeria",
-    image: "/images/event2.jpg",
-    slug: "global-shapers",
-  },
-  {
-    id: 3,
-    title: "Tony Elumelu Foundation",
-    category: "Entrepreneurship",
-    date: "Add date",
-    location: "Add location",
-    image: "/images/event3.jpg",
-    slug: "tony-elumelu-foundation",
-  },
-  {
-    id: 4,
-    title: "Earth Charter",
-    category: "Sustainability",
-    date: "Add date",
-    location: "Add location",
-    image: "/images/event4.jpg",
-    slug: "earth-charter",
-  },
-  {
-    id: 5,
-    title: "Youth Advisory Committee",
-    category: "Leadership",
-    date: "Add date",
-    location: "Add location",
-    image: "/images/event5.jpg",
-    slug: "youth-advisory-committee",
-  },
-];
 
 const heading = "A journey of impact and collaboration";
 
@@ -112,6 +67,17 @@ export default function Engagements() {
             stagger: 0.07,
             ease: "power4.out",
           });
+
+          .from(
+  ".engagement-subtitle",
+  {
+    y: 20,
+    opacity: 0,
+    duration: 0.7,
+    ease: "power3.out",
+  },
+  "-=0.3"
+)
 
           // Cards emerge from a central stack.
 
@@ -226,7 +192,7 @@ export default function Engagements() {
     <section
       ref={sectionRef}
       id="work"
-className="mx-auto max-w-[1440px] overflow-hidden px-6 pt-8 pb-20 lg:px-16 lg:pt-12 lg:pb-28"
+className="mx-auto max-w-[1440px] overflow-hidden px-6 pt-8 pb-14 lg:px-16 lg:pt-8 lg:pb-18"
     >
       {/* SECTION LABEL */}
 
@@ -234,37 +200,42 @@ className="mx-auto max-w-[1440px] overflow-hidden px-6 pt-8 pb-20 lg:px-16 lg:pt
         Events & Engagements
       </p>
 
-      {/* ANIMATED HEADING */}
+   {/* ANIMATED HEADING */}
 
-      <h2 className="mt-6 max-w-5xl text-[clamp(3rem,6vw,6rem)] font-medium leading-none tracking-[-0.05em]">
-        {heading.split(" ").map((word, index) => (
-          <span
-            key={index}
-            className="mr-[0.22em] inline-block overflow-hidden align-bottom"
-          >
-            <span className="engagement-word inline-block pb-2">
-              {word}
-            </span>
-          </span>
-        ))}
-      </h2>
+<h2 className="mt-6 max-w-5xl text-[clamp(3rem,6vw,6rem)] font-medium leading-none tracking-[-0.05em]">
+  {heading.split(" ").map((word, index) => (
+    <span
+      key={index}
+      className="mr-[0.22em] inline-block overflow-hidden align-bottom"
+    >
+      <span className="engagement-word inline-block pb-2">
+        {word}
+      </span>
+    </span>
+  ))}
+</h2>
 
+{/* SUBTITLE */}
+
+<p className="engagement-subtitle mt-4 max-w-xl text-base leading-relaxed text-black lg:text-xl">
+  Moments, conversations and collaborations shaping a better future.
+</p>
       {/* ALBUM CAROUSEL */}
 
       <div
         ref={trackRef}
-        className={`relative mt-10 flex gap-6 py-12 lg:mt-14 ${
+        className={`relative mt-10 flex gap-6 py-12 lg:mt-8 ${
           ready
             ? "snap-x snap-mandatory overflow-x-auto"
             : "overflow-hidden"
         } [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
       >
         {albums.map((album, index) => (
-          <article
-            key={album.id}
-            className="album-card group relative w-[85%] shrink-0 snap-start sm:w-[46%] lg:w-[31%]"
-          >
-            {/* ALBUM COVER */}
+         <Link
+  key={album.id}
+  href={`/engagements/${album.slug}`}
+  className="album-card group relative block w-[85%] shrink-0 cursor-pointer snap-start sm:w-[46%] lg:w-[31%]"
+> {/* ALBUM COVER */}
 
             <div className="relative aspect-[4/5] overflow-hidden bg-[#e5e5e5]">
               <Image
@@ -313,13 +284,9 @@ className="mx-auto max-w-[1440px] overflow-hidden px-6 pt-8 pb-20 lg:px-16 lg:pt
 
               <div className="mt-5 flex items-center justify-between text-sm font-medium">
                 <span>View album</span>
-
-                <span className="text-xl transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
-                  ↗
-                </span>
               </div>
             </div>
-          </article>
+      </Link>
         ))}
       </div>
 
@@ -329,12 +296,11 @@ className="mx-auto max-w-[1440px] overflow-hidden px-6 pt-8 pb-20 lg:px-16 lg:pt
 
         <div className="flex items-center gap-3">
 
-          <button
-            type="button"
+          <button   type="button"
             aria-label="Previous album"
             disabled={!ready}
             onClick={() => scrollAlbums("left")}
-            className="flex h-14 w-14 items-center justify-center rounded-full border border-black/30 text-2xl transition-all duration-300 hover:border-[#1f38f2] hover:bg-[#1f38f2] hover:text-white active:scale-90 disabled:opacity-40"
+            className="flex h-14 w-14 items-center justify-center rounded-full border border-black text-2xl transition-all duration-300 hover:border-[#1f38f2] hover:bg-[#1f38f2] hover:text-white active:scale-90 disabled:opacity-40"
           >
             ←
           </button>
@@ -344,7 +310,7 @@ className="mx-auto max-w-[1440px] overflow-hidden px-6 pt-8 pb-20 lg:px-16 lg:pt
             aria-label="Next album"
             disabled={!ready}
             onClick={() => scrollAlbums("right")}
-            className="flex h-14 w-14 items-center justify-center rounded-full border border-black/30 text-2xl transition-all duration-300 hover:border-[#1f38f2] hover:bg-[#1f38f2] hover:text-white active:scale-90 disabled:opacity-40"
+            className="flex h-14 w-14 items-center justify-center rounded-full border border-black text-2xl transition-all duration-300 hover:border-[#1f38f2] hover:bg-[#1f38f2] hover:text-white active:scale-90 disabled:opacity-40"
           >
             →
           </button>
@@ -358,10 +324,6 @@ className="mx-auto max-w-[1440px] overflow-hidden px-6 pt-8 pb-20 lg:px-16 lg:pt
           className="group inline-flex items-center justify-center gap-8 bg-[#1f38f2] px-8 py-5 text-sm font-medium text-white transition-all duration-300 hover:-translate-y-1 hover:bg-black active:scale-95"
         >
           View more engagements
-
-          <span className="text-lg transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
-            ↗
-          </span>
         </a>
 
       </div>

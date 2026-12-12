@@ -1,6 +1,6 @@
 
 "use client";
-
+import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
 
@@ -46,39 +46,39 @@ export default function Header({
         <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-5 lg:px-16">
 
           {/* Logo */}
-          <a
-            href="#home"
+          <Link
+            href="/"
             className="flex items-center gap-3"
           >
             <Image
               src="/images/jide-logo.PNG"
-              alt="The Food Systems Guy logo"
+              alt="Babajide Oluwase logo"
               width={120}
               height={100}
               className="transition-transform duration-300 hover:scale-110 active:scale-95"
             />
-          </a>
+          </Link>
 
           {/* Desktop navigation */}
           <nav className="hidden items-center gap-8 text-[1rem]  lg:flex">
             {navigation.map((item) => (
-              <a
+              <Link
                 key={item.name}
                 href={item.href}
                 className="relative py-2 transition-colors duration-300 hover:text-[#1f34f2] active:text-[#ccf21f] focus-visible:text-[#ccf21f] after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-full after:origin-left after:scale-x-0 after:bg-[#3685e4] after:transition-transform after:duration-300 hover:after:scale-x-100 active:after:scale-x-100 focus-visible:after:scale-x-100"
               >
                 {item.name}
-              </a>
+              </Link>
             ))}
           </nav>
 
           {/* Desktop CTA */}
-          <a
+          <Link
             href="#contact"
             className="group hidden min-w-[180px] items-center justify-center gap-2 bg-[#000000] px-7 py-4 text-sm font-medium text-[#f7f7f7] transition-all duration-300 hover:-translate-y-1 hover:bg-[#1f38f2] active:scale-95 active:bg-[#ccf21f] focus-visible:bg-[#ccf21f] lg:inline-flex"
           >
             Let&apos;s connect
-          </a>
+          </Link>
 
           {/* Mobile menu trigger */}
           <button
@@ -132,7 +132,7 @@ export default function Header({
         {/* Mobile navigation links */}
         <nav className="my-10 flex flex-1 flex-col justify-center">
           {navigation.map((item, index) => (
-            <a
+            <Link
               key={item.name}
               href={item.href}
               onClick={() => setMenuOpen(false)}
@@ -142,18 +142,18 @@ export default function Header({
               <span className="text-[clamp(2rem,9vw,4rem)] font-medium leading-none tracking-[-0.05em]">
                 {item.name}
               </span>
-            </a>
+            </Link>
           ))}
         </nav>
 
         {/* Mobile CTA */}
-        <a
+        <Link
           href="#contact"
           onClick={() => setMenuOpen(false)}
           className="group flex w-full items-center justify-center gap-3 bg-[#F4EDE1] px-8 py-5 text-base text-black font-medium  transition-all duration-300 hover:bg-[#000000] hover:text-white active:scale-[0.97] active:bg-[#000000] focus-visible:bg-[#000000]"
         >
           Let&apos;s connect
-        </a>
+        </Link>
 
         {/* Drawer footer */}
         <p className="mt-7 text-[10px] cursor-pointer  uppercase tracking-[0.12em] text-[#efefef] hover:text-[#53ef75] active:text-[#1f34f2] focus-visible:text-[#1f34f2]">
