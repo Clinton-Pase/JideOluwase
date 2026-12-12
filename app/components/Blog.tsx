@@ -41,83 +41,80 @@ const interests = [
   },
 ];
 
-
-
 export default function Blog() {
-    const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLElement>(null);
 
-useGSAP(
-  () => {
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) return;
+  useGSAP(
+    () => {
+      if (
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) return;
 
-    const timeline = gsap.timeline({
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top 80%",
-        once: true,
-      },
-    });
-
-    timeline
-      .from(".purpose-label", {
-        x: -30,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
-      })
-      .from(
-        ".purpose-heading",
-        {
-          x: -80,
-          opacity: 0,
-          duration: 1,
-          ease: "power4.out",
+      const timeline = gsap.timeline({
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top 80%",
+          once: true,
         },
-        "-=0.4"
-      )
-      .from(
-        ".interest-item",
-        {
-          x: -45,
+      });
+
+      timeline
+        .from(".purpose-label", {
+          x: -30,
           opacity: 0,
-          duration: 0.65,
-          stagger: 0.12,
+          duration: 0.6,
           ease: "power3.out",
-        },
-        "-=0.6"
-      )
-      .from(
-        ".featured-blog",
-        {
-          x: 60,
-          opacity: 0,
-          duration: 1,
-          ease: "power3.out",
-        },
-        "-=1"
-      );
-  },
-  { scope: sectionRef }
-);
-
+        })
+        .from(
+          ".purpose-heading",
+          {
+            x: -80,
+            opacity: 0,
+            duration: 1,
+            ease: "power4.out",
+          },
+          "-=0.4"
+        )
+        .from(
+          ".interest-item",
+          {
+            x: -45,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.12,
+            ease: "power3.out",
+          },
+          "-=0.6"
+        )
+        .from(
+          ".featured-blog",
+          {
+            x: 60,
+            opacity: 0,
+            duration: 1,
+            ease: "power3.out",
+          },
+          "-=1"
+        );
+    },
+    { scope: sectionRef }
+  );
 
   return (
     <section
-  ref={sectionRef}
-  id="blog"
-  className="scroll-mt-28 overflow-hidden bg-white text-black"
->
+      ref={sectionRef}
+      id="blog"
+      className="scroll-mt-28 overflow-hidden bg-white text-black"
+    >
       <div className="mx-auto max-w-[1440px] px-6 py-10 lg:px-16 lg:py-16">
 
         {/* SECTION HEADING */}
 
-        <p className="text-xs font-bold purpose-label uppercase text-[0.9rem] tracking-[0.22em] text-[#1f38f2]">
+        <p className="purpose-label text-[0.9rem] font-bold uppercase tracking-[0.22em] text-[#1f38f2]">
           Purpose & Perspectives
         </p>
 
-        <h2 className="mt-6 purpose-heading text-[clamp(3rem,7vw,6rem)] font-medium leading-[0.98] tracking-[-0.05em]">
+        <h2 className="purpose-heading mt-6 text-[clamp(3rem,7vw,6rem)] font-medium leading-[0.98] tracking-[-0.05em]">
           What drives my <br />
           <span className="text-[#1f38f2]">optimism.</span>
         </h2>
@@ -134,12 +131,15 @@ useGSAP(
               Areas of interest
             </p>
 
-            <div className="border-t border-black interest-items">
+            <div className="interest-items border-t border-black">
 
               {interests.map((interest, index) => (
                 <div
                   key={interest.title}
-                  className="group flex gap-5 border-b border-black/15 py-5 transition-all duration-300 hover:border-[#1f38f2] sm:gap-7 lg:py-6"
+                  className="interest-item group flex gap-5 border-b border-black/15 py-5 transition-colors duration-300
+                  hover:border-[#1f38f2]
+                  active:border-[#1f38f2]
+                  sm:gap-7 lg:py-6"
                 >
 
                   {/* NUMBER */}
@@ -150,9 +150,15 @@ useGSAP(
 
                   {/* INTEREST CONTENT */}
 
-                  <div className="transition-transform duration-300 group-hover:translate-x-1">
+                  <div className="transition-transform duration-300
+                  group-hover:translate-x-1
+                  group-active:translate-x-1
+                  motion-reduce:transition-none">
 
-                    <h3 className="text-xl font-medium leading-tight tracking-[-0.035em] transition-colors duration-300 group-hover:text-[#1f38f2] lg:text-2xl">
+                    <h3 className="text-xl font-medium leading-tight tracking-[-0.035em] transition-colors duration-300
+                    group-hover:text-[#1f38f2]
+                    group-active:text-[#1f38f2]
+                    lg:text-2xl">
                       {interest.title}
                     </h3>
 
@@ -184,14 +190,22 @@ useGSAP(
               <div className="relative aspect-[4/3] overflow-hidden bg-neutral-100">
 
                 <Image
-                  src="/images/blog1.jpg"
+                  src="/images/frames (1).jpeg"
                   alt="Featured article cover"
                   fill
+                  draggable={false}
                   sizes="(max-width: 1024px) 100vw, 40vw"
-                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 ease-out
+                  group-hover:scale-105
+                  group-active:scale-105
+                  motion-reduce:transition-none"
                 />
 
-                <span className="absolute left-4 top-4 bg-white px-4 py-2 text-xs font-medium uppercase tracking-wider text-black">
+                <span className="absolute left-4 top-4 bg-white px-4 py-2 text-xs font-medium uppercase tracking-wider text-black transition-colors duration-300
+                group-hover:bg-[#1f38f2]
+                group-hover:text-white
+                group-active:bg-[#1f38f2]
+                group-active:text-white">
                   Featured article
                 </span>
 
@@ -205,7 +219,9 @@ useGSAP(
                   Urban Development
                 </p>
 
-                <h3 className="mt-4 text-[clamp(1.8rem,3vw,2.8rem)] font-medium leading-tight tracking-[-0.045em]">
+                <h3 className="mt-4 text-[clamp(1.8rem,3vw,2.8rem)] font-medium leading-tight tracking-[-0.045em] transition-colors duration-300
+                group-hover:text-[#1f38f2]
+                group-active:text-[#1f38f2]">
                   Article title goes here.
                 </h3>
 
@@ -215,14 +231,35 @@ useGSAP(
                   for African cities and communities.
                 </p>
 
-                <div className="mt-8 flex items-center justify-between border-t border-black/20 pt-5">
+                {/* READ ARTICLE */}
 
-                  <span className="text-sm font-medium">
+                <div className="mt-8 flex items-center justify-between border-t border-black/20 pt-5 transition-colors duration-300
+                group-hover:border-[#1f38f2]
+                group-active:border-[#1f38f2]">
+
+                  <span className="text-sm font-medium transition-colors duration-300
+                  group-hover:text-[#1f38f2]
+                  group-active:text-[#1f38f2]">
                     Read article
                   </span>
 
-                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-black text-xl transition-all duration-300 group-hover:border-[#1f38f2] group-hover:bg-[#1f38f2] group-hover:text-white">
-                    ↗
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full border border-black text-xl transition-[background-color,color,border-color,scale] duration-300
+                  group-hover:border-[#1f38f2]
+                  group-hover:bg-[#1f38f2]
+                  group-hover:text-white
+                  group-active:border-[#1f38f2]
+                  group-active:bg-[#1f38f2]
+                  group-active:text-white
+                  group-active:scale-90">
+
+                    <span className="transition-transform duration-300
+                    group-hover:translate-x-0.5
+                    group-hover:-translate-y-0.5
+                    group-active:translate-x-0.5
+                    group-active:-translate-y-0.5">
+                      ↗
+                    </span>
+
                   </span>
 
                 </div>

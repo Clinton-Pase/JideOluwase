@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -32,7 +31,7 @@ export default function EngagementsPage() {
     return matchesCategory && matchesSearch;
   });
 
-  // Page entrance
+  // PAGE ENTRANCE
 
   useGSAP(
     () => {
@@ -58,13 +57,15 @@ export default function EngagementsPage() {
     { scope: containerRef }
   );
 
-  // Animate cards when filtering
+  // ANIMATE CARDS WHEN FILTERING
 
   useGSAP(
     () => {
       if (
         window.matchMedia("(prefers-reduced-motion: reduce)").matches
       ) return;
+
+      if (filteredAlbums.length === 0) return;
 
       gsap.fromTo(
         ".archive-card",
@@ -100,9 +101,18 @@ export default function EngagementsPage() {
 
       <Link
         href="/#work"
-        className="group inline-flex items-center gap-3 text-sm font-medium hover:text-[#1f38f2]"
+        className="group inline-flex items-center gap-3 py-2 text-sm font-medium transition-colors duration-300
+        hover:text-[#1f38f2]
+        active:text-[#1f38f2]
+        focus-visible:text-[#1f38f2]"
       >
-        <span className="text-xl transition-transform group-hover:-translate-x-1">
+        <span
+          aria-hidden="true"
+          className="text-xl transition-transform duration-300
+          group-hover:-translate-x-1
+          group-active:-translate-x-1
+          motion-reduce:transition-none"
+        >
           ←
         </span>
 
@@ -144,11 +154,20 @@ export default function EngagementsPage() {
                 type="button"
                 aria-pressed={category === item}
                 onClick={() => setCategory(item)}
-                className={`rounded-full border px-5 py-3 text-sm font-medium transition-colors duration-300 ${
-                  category === item
-                    ? "border-[#1f38f2] bg-[#1f38f2] text-white"
-                    : "border-black/20 hover:border-[#1f38f2] hover:text-[#1f38f2]"
-                }`}
+                className={`min-h-11 rounded-full border px-5 py-3 text-sm font-medium transition-[background-color,color,border-color,scale] duration-300
+                  active:scale-95
+                  motion-reduce:transition-none ${
+                    category === item
+                      ? "border-[#1f38f2] bg-[#1f38f2] text-white"
+                      : `border-black/20 text-black
+                        hover:border-[#1f38f2]
+                        hover:text-[#1f38f2]
+                        active:border-[#1f38f2]
+                        active:bg-[#1f38f2]
+                        active:text-white
+                        focus-visible:border-[#1f38f2]
+                        focus-visible:text-[#1f38f2]`
+                  }`}
               >
                 {item}
               </button>
@@ -158,7 +177,11 @@ export default function EngagementsPage() {
 
           {/* SEARCH */}
 
-          <div className="flex items-center gap-3 border-b border-black/30 py-3 lg:w-[260px]">
+          <div className="flex items-center gap-3 border-b border-black/30 py-3 transition-colors duration-300
+          hover:border-[#1f38f2]
+          focus-within:border-[#1f38f2]
+          focus-within:text-[#1f38f2]
+          lg:w-[260px]">
 
             <svg
               width="20"
@@ -168,6 +191,7 @@ export default function EngagementsPage() {
               stroke="currentColor"
               strokeWidth="1.5"
               aria-hidden="true"
+              className="shrink-0"
             >
               <circle cx="11" cy="11" r="7" />
               <path d="m16 16 5 5" />
@@ -179,7 +203,7 @@ export default function EngagementsPage() {
               onChange={(event) => setSearch(event.target.value)}
               placeholder="Search engagements..."
               aria-label="Search engagements"
-              className="w-full bg-transparent text-sm outline-none"
+              className="min-w-0 w-full bg-transparent text-base text-black outline-none placeholder:text-black/40 lg:text-sm"
             />
 
           </div>
@@ -192,9 +216,14 @@ export default function EngagementsPage() {
 
       <div className="flex items-center justify-between py-7">
 
-        <p className="text-sm font-medium text-black/50">
+        <p
+          aria-live="polite"
+          className="text-sm font-medium text-black/50"
+        >
           {String(filteredAlbums.length).padStart(2, "0")}{" "}
-          {filteredAlbums.length === 1 ? "engagement" : "engagements"}
+          {filteredAlbums.length === 1
+            ? "engagement"
+            : "engagements"}
         </p>
 
         <p className="text-xs uppercase tracking-widest text-black/50">
@@ -211,7 +240,7 @@ export default function EngagementsPage() {
           <Link
             key={album.id}
             href={`/engagements/${album.slug}`}
-            className="archive-card group block"
+            className="archive-card group block select-none"
           >
 
             {/* COVER IMAGE */}
@@ -222,21 +251,39 @@ export default function EngagementsPage() {
                 src={album.image}
                 alt={album.title}
                 fill
+                draggable={false}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+                className="object-cover transition-transform duration-700 ease-out
+                group-hover:scale-110
+                group-active:scale-105
+                group-focus-visible:scale-105
+                motion-reduce:transition-none"
               />
 
               {/* PHOTO COUNT */}
 
-              <span className="absolute left-4 top-4 bg-white px-3 py-2 text-xs font-medium text-black">
-                {album.gallery.length} Photos
+              <span className="absolute left-4 top-4 bg-white px-3 py-2 text-xs font-medium text-black transition-colors duration-300
+              group-hover:bg-[#1f38f2]
+              group-hover:text-white
+              group-active:bg-[#1f38f2]
+              group-active:text-white">
+                {album.gallery.length}{" "}
+                {album.gallery.length === 1 ? "Photo" : "Photos"}
               </span>
 
-              {/* HOVER OVERLAY */}
+              {/* INTERACTION OVERLAY */}
 
-              <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity duration-500
+              group-hover:opacity-100
+              group-active:opacity-100
+              group-focus-visible:opacity-100
+              motion-reduce:transition-none">
 
-                <span className="flex h-24 w-24 translate-y-5 items-center justify-center rounded-full bg-white text-sm font-medium text-black transition-transform duration-500 group-hover:translate-y-0">
+                <span className="flex h-24 w-24 translate-y-5 items-center justify-center rounded-full bg-white text-sm font-medium text-black transition-transform duration-500
+                group-hover:translate-y-0
+                group-active:translate-y-0
+                group-focus-visible:translate-y-0
+                motion-reduce:transition-none">
                   View album ↗
                 </span>
 
@@ -246,7 +293,9 @@ export default function EngagementsPage() {
 
             {/* ALBUM INFORMATION */}
 
-            <div className="border-b border-black/20 pb-5 pt-5">
+            <div className="border-b border-black/20 pt-5 pb-5 transition-colors duration-300
+            group-hover:border-[#1f38f2]
+            group-active:border-[#1f38f2]">
 
               <div className="flex items-center justify-between gap-3">
 
@@ -260,7 +309,11 @@ export default function EngagementsPage() {
 
               </div>
 
-              <h2 className="mt-3 text-2xl font-medium leading-tight tracking-tight lg:text-3xl">
+              <h2 className="mt-3 text-2xl font-medium leading-tight tracking-tight transition-colors duration-300
+              group-hover:text-[#1f38f2]
+              group-active:text-[#1f38f2]
+              group-focus-visible:text-[#1f38f2]
+              lg:text-3xl">
                 {album.title}
               </h2>
 
@@ -268,11 +321,24 @@ export default function EngagementsPage() {
                 {album.location}
               </p>
 
-              <div className="mt-5 flex items-center justify-between text-sm font-medium">
+              {/* VIEW ALBUM */}
+
+              <div className="mt-5 flex items-center justify-between text-sm font-medium transition-colors duration-300
+              group-hover:text-[#1f38f2]
+              group-active:text-[#1f38f2]
+              group-focus-visible:text-[#1f38f2]">
 
                 <span>View album</span>
 
-                <span className="text-xl transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1">
+                <span
+                  aria-hidden="true"
+                  className="text-xl transition-transform duration-300
+                  group-hover:-translate-y-1
+                  group-hover:translate-x-1
+                  group-active:-translate-y-1
+                  group-active:translate-x-1
+                  motion-reduce:transition-none"
+                >
                   ↗
                 </span>
 
@@ -304,7 +370,14 @@ export default function EngagementsPage() {
               setCategory("All");
               setSearch("");
             }}
-            className="mt-6 bg-[#1f38f2] px-6 py-4 text-sm font-medium text-white"
+            className="mt-6 bg-[#1f38f2] px-6 py-4 text-sm font-medium text-white transition-[background-color,color,scale,translate] duration-300
+            hover:-translate-y-1
+            hover:bg-black
+            active:scale-95
+            active:bg-black
+            active:text-white
+            focus-visible:bg-black
+            motion-reduce:transition-none"
           >
             Clear filters
           </button>

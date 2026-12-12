@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -20,12 +19,13 @@ export default function AlbumGallery({
   const imageRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const previousFocus = useRef<HTMLElement | null>(null);
-  const touchStart = useRef(0);
+
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const closing = useRef(false);
 
   const isOpen = activeIndex !== null;
 
-  // Open gallery
+  // OPEN GALLERY
 
   const openGallery = (index: number) => {
     previousFocus.current = document.activeElement as HTMLElement;
@@ -33,7 +33,7 @@ export default function AlbumGallery({
     setActiveIndex(index);
   };
 
-  // Close gallery
+  // CLOSE GALLERY
 
   const closeGallery = useCallback(() => {
     if (closing.current) return;
@@ -43,7 +43,7 @@ export default function AlbumGallery({
     const finish = () => {
       setActiveIndex(null);
       closing.current = false;
-      previousFocus.current?.focus();
+      previousFocus.current?.focus({ preventScroll: true });
     };
 
     if (
@@ -58,11 +58,12 @@ export default function AlbumGallery({
       opacity: 0,
       duration: 0.3,
       ease: "power2.inOut",
+      overwrite: true,
       onComplete: finish,
     });
   }, []);
 
-  // Previous and next photographs
+  // NEXT PHOTOGRAPH
 
   const nextImage = useCallback(() => {
     if (closing.current || images.length < 2) return;
@@ -74,6 +75,8 @@ export default function AlbumGallery({
     );
   }, [images.length]);
 
+  // PREVIOUS PHOTOGRAPH
+
   const previousImage = useCallback(() => {
     if (closing.current || images.length < 2) return;
 
@@ -84,22 +87,24 @@ export default function AlbumGallery({
     );
   }, [images.length]);
 
-  // Overlay entrance
+  // OVERLAY ENTRANCE
 
   useEffect(() => {
     if (!isOpen || !overlayRef.current) return;
 
+    const overlay = overlayRef.current;
     const previousOverflow = document.body.style.overflow;
 
     document.body.style.overflow = "hidden";
-    closeRef.current?.focus();
+
+    closeRef.current?.focus({ preventScroll: true });
 
     const animation = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches
       ? null
       : gsap.fromTo(
-          overlayRef.current,
+          overlay,
           { opacity: 0 },
           {
             opacity: 1,
@@ -110,11 +115,12 @@ export default function AlbumGallery({
 
     return () => {
       animation?.kill();
+      gsap.killTweensOf(overlay);
       document.body.style.overflow = previousOverflow;
     };
   }, [isOpen]);
 
-  // Photograph transition
+  // PHOTOGRAPH TRANSITION
 
   useEffect(() => {
     if (activeIndex === null || !imageRef.current) return;
@@ -136,6 +142,7 @@ export default function AlbumGallery({
         y: 0,
         duration: 0.45,
         ease: "power3.out",
+        overwrite: true,
       }
     );
 
@@ -144,7 +151,7 @@ export default function AlbumGallery({
     };
   }, [activeIndex]);
 
-  // Keyboard navigation
+  // KEYBOARD NAVIGATION
 
   useEffect(() => {
     if (!isOpen) return;
@@ -164,7 +171,7 @@ export default function AlbumGallery({
         previousImage();
       }
 
-      // Keep keyboard focus inside the gallery.
+      // KEEP FOCUS INSIDE THE GALLERY
 
       if (event.key === "Tab") {
         const buttons = overlayRef.current?.querySelectorAll<
@@ -208,34 +215,65 @@ export default function AlbumGallery({
             key={`${image}-${index}`}
             onClick={() => openGallery(index)}
             aria-label={`Enlarge photograph ${index + 1}`}
-            className={`group relative cursor-zoom-in overflow-hidden bg-neutral-100 ${
+            className={`group relative cursor-zoom-in select-none overflow-hidden bg-neutral-100 ${
               index % 5 === 0
                 ? "aspect-[4/3] md:col-span-2 md:aspect-[16/9]"
                 : "aspect-[4/5]"
             }`}
           >
+
             <Image
               src={image}
               alt={`${title} — photograph ${index + 1}`}
               fill
+              draggable={false}
               sizes={
                 index % 5 === 0
                   ? "100vw"
                   : "(max-width: 768px) 100vw, 50vw"
               }
-              className="object-cover transition-transform duration-700 group-hover:scale-105"
+              className="object-cover transition-transform duration-700 ease-out
+              group-hover:scale-105
+              group-active:scale-105
+              group-focus-visible:scale-105
+              motion-reduce:transition-none"
             />
 
-            {/* Photograph number */}
+            {/* PHOTOGRAPH NUMBER */}
 
-            <span className="absolute bottom-4 left-4 bg-white px-3 py-2 text-xs font-medium text-black">
+            <span className="absolute bottom-4 left-4 bg-white px-3 py-2 text-xs font-medium text-black transition-colors duration-300
+            group-hover:bg-[#1f38f2]
+            group-hover:text-white
+            group-active:bg-[#1f38f2]
+            group-active:text-white">
               / {String(index + 1).padStart(2, "0")}
             </span>
 
-            {/* Expand icon */}
+            {/* EXPAND ICON */}
 
-            <span className="absolute right-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-black transition-transform duration-300 group-hover:scale-110">
-              ↗
+            <span className="absolute right-4 top-4 flex h-12 w-12 items-center justify-center rounded-full bg-white text-xl text-black transition-[background-color,color,scale] duration-300
+            group-hover:scale-110
+            group-hover:bg-[#1f38f2]
+            group-hover:text-white
+            group-active:scale-90
+            group-active:bg-[#1f38f2]
+            group-active:text-white
+            group-focus-visible:bg-[#1f38f2]
+            group-focus-visible:text-white
+            motion-reduce:transition-none">
+
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-300
+                group-hover:translate-x-0.5
+                group-hover:-translate-y-0.5
+                group-active:translate-x-0.5
+                group-active:-translate-y-0.5
+                motion-reduce:transition-none"
+              >
+                ↗
+              </span>
+
             </span>
 
           </button>
@@ -251,14 +289,15 @@ export default function AlbumGallery({
           role="dialog"
           aria-modal="true"
           aria-label={`${title} photo gallery`}
-          className="fixed inset-0 z-[9999] flex h-dvh flex-col bg-[#0a0a0a] text-white"
+          className="fixed inset-0 z-[9999] flex h-dvh flex-col overscroll-contain bg-[#0a0a0a] text-white"
         >
 
           {/* TOP BAR */}
 
-          <div className="flex shrink-0 items-center justify-between gap-6 px-5 py-5 lg:px-12 lg:py-8">
+          <div className="flex shrink-0 items-center justify-between gap-6 px-5 pb-5 pt-[max(1.25rem,env(safe-area-inset-top))] lg:px-12 lg:py-8">
 
             <div className="min-w-0">
+
               <p className="text-xs uppercase tracking-[0.2em] text-white/50">
                 Photo gallery
               </p>
@@ -266,16 +305,38 @@ export default function AlbumGallery({
               <p className="mt-1 truncate text-sm font-medium lg:text-lg">
                 {title}
               </p>
+
             </div>
+
+            {/* CLOSE BUTTON */}
 
             <button
               ref={closeRef}
               type="button"
               onClick={closeGallery}
               aria-label="Close gallery"
-              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/30 text-3xl transition-colors hover:bg-white hover:text-black"
+              className="group flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-white/30 text-3xl transition-[background-color,color,border-color,scale] duration-300
+              hover:border-[#1f38f2]
+              hover:bg-[#1f38f2]
+              hover:text-white
+              active:scale-90
+              active:border-[#1f38f2]
+              active:bg-[#1f38f2]
+              active:text-white
+              focus-visible:outline-white
+              motion-reduce:transition-none"
             >
-              ×
+
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-300
+                group-hover:rotate-90
+                group-active:rotate-90
+                motion-reduce:transition-none"
+              >
+                ×
+              </span>
+
             </button>
 
           </div>
@@ -283,17 +344,52 @@ export default function AlbumGallery({
           {/* MAIN PHOTOGRAPH */}
 
           <div
-            className="relative min-h-0 flex-1 overflow-hidden px-5 lg:px-28"
-            onTouchStart={(event) => {
-              touchStart.current = event.touches[0].clientX;
-            }}
-            onTouchEnd={(event) => {
-              const distance =
-                touchStart.current -
-                event.changedTouches[0].clientX;
+            className="relative min-h-0 flex-1 touch-pinch-zoom select-none overflow-hidden px-5 lg:px-28"
 
-              if (distance > 50) nextImage();
-              if (distance < -50) previousImage();
+            onTouchStart={(event) => {
+              if (event.touches.length !== 1) {
+                touchStart.current = null;
+                return;
+              }
+
+              touchStart.current = {
+                x: event.touches[0].clientX,
+                y: event.touches[0].clientY,
+              };
+            }}
+
+            onTouchMove={(event) => {
+              if (event.touches.length > 1) {
+                touchStart.current = null;
+              }
+            }}
+
+            onTouchCancel={() => {
+              touchStart.current = null;
+            }}
+
+            onTouchEnd={(event) => {
+              const start = touchStart.current;
+
+              touchStart.current = null;
+
+              if (!start) return;
+
+              const distanceX =
+                start.x - event.changedTouches[0].clientX;
+
+              const distanceY =
+                start.y - event.changedTouches[0].clientY;
+
+              // ONLY RESPOND TO INTENTIONAL HORIZONTAL SWIPES
+
+              if (
+                Math.abs(distanceX) < 50 ||
+                Math.abs(distanceX) <= Math.abs(distanceY) * 1.5
+              ) return;
+
+              if (distanceX > 0) nextImage();
+              if (distanceX < 0) previousImage();
             }}
           >
 
@@ -301,53 +397,94 @@ export default function AlbumGallery({
               ref={imageRef}
               className="relative h-full w-full"
             >
+
               <Image
                 src={images[activeIndex]}
                 alt={`${title} — photograph ${activeIndex + 1}`}
                 fill
+                draggable={false}
                 sizes="100vw"
                 className="object-contain"
               />
+
             </div>
 
           </div>
 
           {/* BOTTOM NAVIGATION */}
 
-          <div className="flex shrink-0 items-center justify-between px-5 py-6 lg:px-12 lg:py-8">
+          <div className="flex shrink-0 items-center justify-between px-5 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:px-12 lg:py-8">
+
+            {/* PREVIOUS PHOTOGRAPH */}
 
             <button
               type="button"
               onClick={previousImage}
               disabled={images.length < 2}
               aria-label="Previous photograph"
-              className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 text-2xl transition-all hover:bg-white hover:text-black active:scale-90 disabled:opacity-30"
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/30 text-2xl transition-[background-color,color,border-color,scale] duration-300
+              enabled:hover:border-[#1f38f2]
+              enabled:hover:bg-[#1f38f2]
+              enabled:hover:text-white
+              enabled:active:scale-90
+              enabled:active:border-[#1f38f2]
+              enabled:active:bg-[#1f38f2]
+              enabled:active:text-white
+              focus-visible:outline-white
+              disabled:cursor-not-allowed
+              disabled:opacity-30
+              motion-reduce:transition-none"
             >
               ←
             </button>
 
-            <div className="text-center" aria-live="polite">
+            {/* PHOTOGRAPH COUNTER */}
+
+            <div className="px-3 text-center" aria-live="polite">
 
               <p className="text-xl font-medium tracking-widest">
+
                 {String(activeIndex + 1).padStart(2, "0")}
 
                 <span className="mx-3 text-white/30">/</span>
 
                 {String(images.length).padStart(2, "0")}
+
               </p>
 
-              <p className="mt-2 hidden text-xs text-white/40 md:block">
-                Use arrow keys to navigate
-              </p>
+              {images.length > 1 && (
+                <>
+                  <p className="mt-2 text-[10px] text-white/50 md:hidden">
+                    Swipe to explore
+                  </p>
+
+                  <p className="mt-2 hidden text-xs text-white/50 md:block">
+                    Use arrows or swipe to navigate
+                  </p>
+                </>
+              )}
 
             </div>
+
+            {/* NEXT PHOTOGRAPH */}
 
             <button
               type="button"
               onClick={nextImage}
               disabled={images.length < 2}
               aria-label="Next photograph"
-              className="flex h-14 w-14 items-center justify-center rounded-full border border-white/30 text-2xl transition-all hover:bg-white hover:text-black active:scale-90 disabled:opacity-30"
+              className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border border-white/30 text-2xl transition-[background-color,color,border-color,scale] duration-300
+              enabled:hover:border-[#1f38f2]
+              enabled:hover:bg-[#1f38f2]
+              enabled:hover:text-white
+              enabled:active:scale-90
+              enabled:active:border-[#1f38f2]
+              enabled:active:bg-[#1f38f2]
+              enabled:active:text-white
+              focus-visible:outline-white
+              disabled:cursor-not-allowed
+              disabled:opacity-30
+              motion-reduce:transition-none"
             >
               →
             </button>

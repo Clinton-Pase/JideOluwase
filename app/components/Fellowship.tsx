@@ -55,18 +55,47 @@ export default function Fellowships() {
     const pause = () => animation.pause();
     const play = () => animation.play();
 
-    track.addEventListener("mouseenter", pause);
-    track.addEventListener("mouseleave", play);
+    // Desktop interactions
+    const handlePointerEnter = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") pause();
+    };
+
+    const handlePointerLeave = (event: PointerEvent) => {
+      if (event.pointerType === "mouse") play();
+    };
+
+    // Mobile interactions
+    const handlePointerDown = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") pause();
+    };
+
+    const handlePointerEnd = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") play();
+    };
+
+    track.addEventListener("pointerenter", handlePointerEnter);
+    track.addEventListener("pointerleave", handlePointerLeave);
+    track.addEventListener("pointerdown", handlePointerDown);
+
+    window.addEventListener("pointerup", handlePointerEnd);
+    window.addEventListener("pointercancel", handlePointerEnd);
 
     return () => {
       animation.cancel();
-      track.removeEventListener("mouseenter", pause);
-      track.removeEventListener("mouseleave", play);
+
+      track.removeEventListener("pointerenter", handlePointerEnter);
+      track.removeEventListener("pointerleave", handlePointerLeave);
+      track.removeEventListener("pointerdown", handlePointerDown);
+
+      window.removeEventListener("pointerup", handlePointerEnd);
+      window.removeEventListener("pointercancel", handlePointerEnd);
     };
   }, []);
 
   return (
     <section className="overflow-hidden border-y border-black/10 bg-white py-10 lg:py-14">
+
+      {/* SECTION LABEL */}
 
       <p className="mb-8 text-center text-[1rem] font-medium uppercase tracking-[0.2em] text-black">
         Fellowships & Affiliations
@@ -74,32 +103,44 @@ export default function Fellowships() {
 
       <div className="relative mx-auto max-w-[1440px] overflow-hidden">
 
-        {/* Left fade */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white to-transparent md:w-28" />
+        {/* LEFT FADE */}
 
-        {/* Right fade */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white to-transparent md:w-28" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-white to-transparent md:w-28 motion-reduce:hidden" />
 
-        {/* Sliding track */}
-        <div ref={trackRef} className="flex w-max motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center">
+        {/* RIGHT FADE */}
+
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-white to-transparent md:w-28 motion-reduce:hidden" />
+
+        {/* SLIDING TRACK */}
+
+        <div
+          ref={trackRef}
+          className="flex w-max touch-pan-y select-none motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center"
+        >
 
           {[...organisations, ...organisations].map((org, index) => (
             <div
               key={`${org.name}-${index}`}
               aria-hidden={index >= organisations.length}
-              className={`flex w-[200px] shrink-0 items-center justify-center px-8 md:w-[300px] md:px-12 ${
+              className={`group flex w-[200px] shrink-0 items-center justify-center px-8 py-3 md:w-[300px] md:px-12 ${
                 index >= organisations.length
                   ? "motion-reduce:hidden"
                   : ""
               }`}
             >
+
               <Image
                 src={org.logo}
                 alt={org.name}
                 width={220}
                 height={100}
-                className="h-[65px] w-full object-contain md:h-[85px]"
+                draggable={false}
+                className="h-[65px] w-full object-contain transition-transform duration-500 ease-out
+                group-hover:scale-110
+                group-active:scale-110
+                motion-reduce:transition-none"
               />
+
             </div>
           ))}
 
