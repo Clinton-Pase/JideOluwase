@@ -18,7 +18,7 @@ export default function Home() {
   
 
       <main>
-
+  <PageAnimations />
         {/* HERO SECTION */}
 
         <section className="mx-auto grid min-h-[85vh] overflow-hidden max-w-[1440px] items-center gap-12 px-6 py-14 md:grid-cols-[1.15fr_1fr] lg:gap-20 lg:px-16 lg:py-16">
@@ -134,7 +134,7 @@ export default function Home() {
             </div>
 
             {/* About content */}
-            <div className="fade-up-delay max-w-[500px] text-[#000000] text-ri">
+            <div className="max-w-[500px] text-black">
               <p className="text-[0.9rem] about-label font-bold uppercase tracking-[0.8em] text-[#1f38f2]">
                 About me
               </p>
@@ -145,7 +145,7 @@ export default function Home() {
   <span className="text-[#1f38f2]">Optimist.</span>
 </h2>
 
-              <p className="mt-8 max-w-xl text-lg leading-relaxed">
+              <p className="about-description mt-8 max-w-xl text-lg leading-relaxed">
                 I’m <span className="font-bold">Babajide Oluwase</span>, an impatient optimist working towards smarter, greener, more liveable African cities. I believe city leaders should use data to set goals and track progress, and that residents should have a say in shaping those plans.
 
                 I lead the team at Ecotutu, where we help businesses access solar-powered cold storage. I also work on urban and environmental projects that improve everyday life.
@@ -154,7 +154,7 @@ export default function Home() {
               </p>
 
               {/* About buttons */}
-              <div className="mt-8 flex flex-wrap items-center gap-4">
+              
 
                 <a
                   href="#blog"
@@ -172,7 +172,7 @@ export default function Home() {
 
               </div>
             </div>
-
+<div className="about-buttons mt-8 flex flex-wrap items-center gap-4">
 
           </div>
         </section>

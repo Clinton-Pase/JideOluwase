@@ -66,7 +66,7 @@ export default function Engagements() {
             duration: 0.85,
             stagger: 0.07,
             ease: "power4.out",
-          });
+          })
 
           .from(
   ".engagement-subtitle",
